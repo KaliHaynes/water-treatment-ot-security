@@ -1,0 +1,1057 @@
+[
+    {
+        "id": "4af50350208099d7",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "53449c34db7f088f",
+        "type": "ui-text",
+        "z": "4af50350208099d7",
+        "group": "39f096b2e4d6877d",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "System Status",
+        "label": "WATER TREATMENT FACILITY",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 920,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "96ce64dc609767c6",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "NORMAL OPERATION",
+        "payloadType": "str",
+        "x": 140,
+        "y": 20,
+        "wires": [
+            [
+                "53449c34db7f088f"
+            ]
+        ]
+    },
+    {
+        "id": "fd77f62cac5d6a8f",
+        "type": "ui-gauge",
+        "z": "4af50350208099d7",
+        "name": "Tank Level",
+        "group": "39f096b2e4d6877d",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "WATER TANK LEVEL",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 490,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8f76f3ef43250f8b",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "Tank Level Input",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "75",
+        "payloadType": "num",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "fd77f62cac5d6a8f"
+            ]
+        ]
+    },
+    {
+        "id": "da89b034770feec1",
+        "type": "ui-text",
+        "z": "4af50350208099d7",
+        "group": "39f096b2e4d6877d",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Pump Status",
+        "label": "PUMP STATUS",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 710,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "e1e836c4657a01e7",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "Pump Status",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "RUNNING",
+        "payloadType": "str",
+        "x": 110,
+        "y": 60,
+        "wires": [
+            [
+                "da89b034770feec1"
+            ]
+        ]
+    },
+    {
+        "id": "758d3fd014786f12",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "Outlet Valve Input",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "OPEN",
+        "payloadType": "str",
+        "x": 120,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0912f9ea27592dfd",
+        "type": "ui-text",
+        "z": "4af50350208099d7",
+        "group": "39f096b2e4d6877d",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Outlet Valve Status",
+        "label": "OUTLET VALVE",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 870,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "c031838db3fa6af1",
+        "type": "ui-text",
+        "z": "4af50350208099d7",
+        "group": "39f096b2e4d6877d",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Security Alert",
+        "label": "SECURITY MONITORING",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1330,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "5b7193add822ea11",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "Security Alert Input",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "SYSTEM SECURE",
+        "payloadType": "str",
+        "x": 1130,
+        "y": 400,
+        "wires": [
+            [
+                "c031838db3fa6af1"
+            ]
+        ]
+    },
+    {
+        "id": "f0e25afcc9c5fa6e",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "Simulated Unauthorized Command",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "CLOSED",
+        "payloadType": "str",
+        "x": 240,
+        "y": 380,
+        "wires": [
+            [
+                "00f53f4130b5ac5c",
+                "a25943fa137de951"
+            ]
+        ]
+    },
+    {
+        "id": "00f53f4130b5ac5c",
+        "type": "switch",
+        "z": "4af50350208099d7",
+        "name": "Attack Command Router",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "CLOSED",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 710,
+        "y": 380,
+        "wires": [
+            [
+                "0912f9ea27592dfd",
+                "2d568e3920733ef4"
+            ]
+        ]
+    },
+    {
+        "id": "2d568e3920733ef4",
+        "type": "change",
+        "z": "4af50350208099d7",
+        "name": "Security Alert Message",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "UNAUTHORIZED ACCESS DETECTED",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 970,
+        "y": 500,
+        "wires": [
+            [
+                "c031838db3fa6af1"
+            ]
+        ]
+    },
+    {
+        "id": "c32888e0c7fea8f0",
+        "type": "modbus-read",
+        "z": "4af50350208099d7",
+        "name": "Read PLC State",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "0",
+        "quantity": "2",
+        "rate": "1000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "b98359330c130f44",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 120,
+        "y": 220,
+        "wires": [
+            [
+                "700c4272b29f0c43"
+            ],
+            [
+                "6b37f593cc04bc27"
+            ]
+        ]
+    },
+    {
+        "id": "af66a5000aee131d",
+        "type": "trigger",
+        "z": "4af50350208099d7",
+        "name": "5-Second Attack Delay",
+        "op1": "nothing",
+        "op2": "CLOSED",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "5",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 640,
+        "y": 460,
+        "wires": [
+            [
+                "00f53f4130b5ac5c",
+                "2fbecb1d64c5378c"
+            ]
+        ]
+    },
+    {
+        "id": "2047bf0e50e9ff17",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "Automated Attack Sequence",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 230,
+        "y": 460,
+        "wires": [
+            [
+                "af66a5000aee131d"
+            ]
+        ]
+    },
+    {
+        "id": "2fbecb1d64c5378c",
+        "type": "trigger",
+        "z": "4af50350208099d7",
+        "name": "10-Second Recovery",
+        "op1": "",
+        "op2": "OPEN",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "10",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 620,
+        "y": 600,
+        "wires": [
+            [
+                "f5ca56ad2bb1a2dd",
+                "0912f9ea27592dfd",
+                "98ddf3d857f34cd8"
+            ]
+        ]
+    },
+    {
+        "id": "f5ca56ad2bb1a2dd",
+        "type": "change",
+        "z": "4af50350208099d7",
+        "name": "Clear Security Alert",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "SYSTEM SECURE",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1130,
+        "y": 600,
+        "wires": [
+            [
+                "c031838db3fa6af1"
+            ]
+        ]
+    },
+    {
+        "id": "f319565d4a96b1a2",
+        "type": "ui-text",
+        "z": "4af50350208099d7",
+        "group": "39f096b2e4d6877d",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Live Incident Timer",
+        "label": "LIVE INCIDENT TIMER",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1190,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "be66c18fc4582170",
+        "type": "function",
+        "z": "4af50350208099d7",
+        "name": "Incident Timer",
+        "func": "const start = flow.get(\"incidentStart\");\n\nif (!start) {\n    msg.payload = \"READY\";\n    return msg;\n}\n\nconst elapsed = Math.floor((Date.now() - start) / 1000);\nconst minutes = String(Math.floor(elapsed / 60)).padStart(2, \"0\");\nconst seconds = String(elapsed % 60).padStart(2, \"0\");\n\nmsg.payload = minutes + \":\" + seconds;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1260,
+        "y": 240,
+        "wires": [
+            [
+                "f319565d4a96b1a2"
+            ]
+        ]
+    },
+    {
+        "id": "2b944eb1b655a5ec",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "Timer Update",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1020,
+        "y": 240,
+        "wires": [
+            [
+                "be66c18fc4582170"
+            ]
+        ]
+    },
+    {
+        "id": "0e52f5b2a357f20e",
+        "type": "inject",
+        "z": "4af50350208099d7",
+        "name": "START LIVE DEMO",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1030,
+        "y": 300,
+        "wires": [
+            [
+                "93267533c7d85f06"
+            ]
+        ]
+    },
+    {
+        "id": "93267533c7d85f06",
+        "type": "function",
+        "z": "4af50350208099d7",
+        "name": "Start Incident Timer",
+        "func": "flow.set(\"incidentStart\", Date.now());\nmsg.payload = \"TIMER STARTED\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1270,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6b37f593cc04bc27",
+        "type": "debug",
+        "z": "4af50350208099d7",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 140,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "700c4272b29f0c43",
+        "type": "function",
+        "z": "4af50350208099d7",
+        "name": "Convert PLC Tank Level",
+        "func": "if (!msg.payload || !Array.isArray(msg.payload.data) || msg.payload.data.length < 2) {\n    return null;\n}\n\nconst registers = msg.payload.data;\n\nconst buffer = Buffer.alloc(4);\nbuffer.writeUInt16BE(registers[0], 0);\nbuffer.writeUInt16BE(registers[1], 2);\n\nconst tankLevel = buffer.readFloatBE(0);\n\nmsg.payload = Number(tankLevel.toFixed(1)) + \"%\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 200,
+        "wires": [
+            [
+                "fd77f62cac5d6a8f"
+            ]
+        ]
+    },
+    {
+        "id": "6164e45eead97f53",
+        "type": "modbus-read",
+        "z": "4af50350208099d7",
+        "name": "Read PLC Valve",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "Coil",
+        "adr": "1",
+        "quantity": "1",
+        "rate": "1000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "b98359330c130f44",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 100,
+        "y": 560,
+        "wires": [
+            [
+                "620c7df825cea40c"
+            ],
+            [
+                "022171316107b34f"
+            ]
+        ]
+    },
+    {
+        "id": "620c7df825cea40c",
+        "type": "debug",
+        "z": "4af50350208099d7",
+        "name": "Valve PLC Test",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 300,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "022171316107b34f",
+        "type": "function",
+        "z": "4af50350208099d7",
+        "name": "Convert PLC Valve Status",
+        "func": "const coils = Array.isArray(msg.payload)\n    ? msg.payload\n    : msg.payload.data;\n\nmsg.payload = coils[0] ? \"OPEN\" : \"CLOSED\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 600,
+        "wires": [
+            [
+                "0912f9ea27592dfd"
+            ]
+        ]
+    },
+    {
+        "id": "264a4531d29fe677",
+        "type": "modbus-read",
+        "z": "4af50350208099d7",
+        "name": "Read PLC Pump",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "Coil",
+        "adr": "0",
+        "quantity": "1",
+        "rate": "1000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "b98359330c130f44",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 100,
+        "y": 700,
+        "wires": [
+            [
+                "77cb2ddcee7b98e8"
+            ],
+            [
+                "78d0fb98cc79819c"
+            ]
+        ]
+    },
+    {
+        "id": "77cb2ddcee7b98e8",
+        "type": "function",
+        "z": "4af50350208099d7",
+        "name": "Convert PLC Pump Status",
+        "func": "const coils = Array.isArray(msg.payload)\n    ? msg.payload\n    : msg.payload.data;\n\nmsg.payload = coils[0] ? \"RUNNING\" : \"STOPPED\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 700,
+        "wires": [
+            [
+                "da89b034770feec1"
+            ]
+        ]
+    },
+    {
+        "id": "78d0fb98cc79819c",
+        "type": "debug",
+        "z": "4af50350208099d7",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 200,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "e1074664ae13dc16",
+        "type": "modbus-write",
+        "z": "4af50350208099d7",
+        "name": "Write Unauthorized Access",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "Coil",
+        "adr": "8",
+        "quantity": "1",
+        "server": "b98359330c130f44",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 440,
+        "y": 260,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "a25943fa137de951",
+        "type": "change",
+        "z": "4af50350208099d7",
+        "name": "Set Unauthorized Flag",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 480,
+        "y": 320,
+        "wires": [
+            [
+                "e1074664ae13dc16",
+                "0e835e06c73eeb01"
+            ]
+        ]
+    },
+    {
+        "id": "98ddf3d857f34cd8",
+        "type": "change",
+        "z": "4af50350208099d7",
+        "name": "Clear Unauthorized Flag",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "false",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 730,
+        "y": 700,
+        "wires": [
+            [
+                "e1074664ae13dc16"
+            ]
+        ]
+    },
+    {
+        "id": "0e835e06c73eeb01",
+        "type": "debug",
+        "z": "4af50350208099d7",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "39f096b2e4d6877d",
+        "type": "ui-group",
+        "name": "Water Treatment Overview",
+        "page": "647b6bc662d1d1be",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "b98359330c130f44",
+        "type": "modbus-client",
+        "name": "OpenPLC",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.50.10",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "647b6bc662d1d1be",
+        "type": "ui-page",
+        "name": "WATER SYSTEMS MONITORING",
+        "ui": "0f2c7d27b6bff2b4",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "67c3294f295620e0",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "0f2c7d27b6bff2b4",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "67c3294f295620e0",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ff00e6",
+            "primary": "#000000",
+            "bgPage": "#000000",
+            "groupBg": "#000000",
+            "groupOutline": "#ff00e6"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "e9ca4f24c16e8223",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.38.0",
+            "node-red-contrib-modbus": "5.62.1"
+        }
+    }
+]
